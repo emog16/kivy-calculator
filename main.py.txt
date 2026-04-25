@@ -1,0 +1,23 @@
+from kivy.app import App
+from kivy.uix.boxlayout import BoxLayout
+from kivy.config import Config
+
+# Configuramos el tamaño de la ventana (opcional)
+Config.set('graphics', 'width', '400')
+Config.set('graphics', 'height', '600')
+
+class CalcGridLayout(BoxLayout):
+    def calculate(self, calculation):
+        if calculation:
+            try:
+                # Evalúa la cadena de texto como una operación matemática
+                self.display.text = str(eval(calculation))
+            except Exception:
+                self.display.text = "Error"
+
+class CalculatorApp(App):
+    def build(self):
+        return CalcGridLayout()
+
+if __name__ == '__main__':
+    CalculatorApp().run()
